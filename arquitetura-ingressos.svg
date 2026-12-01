@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<style>
+.b{stroke:#333;stroke-width:1.5;rx:8}
+.t{font-size:14px;fill:#111;text-anchor:middle}
+.s{font-size:11.5px;fill:#333;text-anchor:middle}
+.h{font-size:13px;font-weight:bold;fill:#555}
+.l{stroke:#333;stroke-width:1.8;fill:none;marker-end:url(#a)}
+.n{font-size:11.5px;fill:#a33;font-style:italic}
+</style>
+</defs>
+<rect width="1200" height="760" fill="#fff"/>
+<text x="600" y="32" font-size="22" font-weight="bold" text-anchor="middle" fill="#111">Arquitetura - Venda de Ingressos Rock in Rio (alta concorrência)</text>
+
+<!-- zones -->
+<rect x="20" y="55" width="200" height="330" fill="#f4f4f4" stroke="#bbb" stroke-dasharray="5"/><text class="h" x="30" y="73">1. BORDA</text>
+<rect x="240" y="55" width="260" height="330" fill="#fff4e0" stroke="#e0b060" stroke-dasharray="5"/><text class="h" x="250" y="73">2. SALA DE ESPERA (justiça)</text>
+<rect x="520" y="55" width="400" height="330" fill="#e8f3ff" stroke="#80b0e0" stroke-dasharray="5"/><text class="h" x="530" y="73">3. COMPRA (só quem foi admitido)</text>
+<rect x="940" y="55" width="240" height="330" fill="#eaf8ea" stroke="#80c080" stroke-dasharray="5"/><text class="h" x="950" y="73">4. PÓS-VENDA</text>
+<rect x="520" y="420" width="660" height="320" fill="#f6eefa" stroke="#b090d0" stroke-dasharray="5"/><text class="h" x="530" y="438">DADOS (fonte da verdade do estoque)</text>
+
+<!-- Users -->
+<rect class="b" x="40" y="100" width="160" height="60" fill="#fff"/><text class="t" x="120" y="127">Milhões de usuários</text><text class="s" x="120" y="146">web / app mobile</text>
+<rect class="b" x="40" y="195" width="160" height="70" fill="#fff"/><text class="t" x="120" y="222">CDN + WAF</text><text class="s" x="120" y="240">páginas estáticas em cache,</text><text class="s" x="120" y="254">anti-bot, rate limit</text>
+<rect class="b" x="40" y="295" width="160" height="70" fill="#fff"/><text class="t" x="120" y="322">Load Balancer</text><text class="s" x="120" y="340">+ API Gateway</text><text class="s" x="120" y="354">autoscaling</text>
+
+<!-- waiting room -->
+<rect class="b" x="260" y="100" width="220" height="75" fill="#fff"/><text class="t" x="370" y="125">Fila Virtual (FIFO)</text><text class="s" x="370" y="143">posição = hora de chegada (timestamp</text><text class="s" x="370" y="158">do servidor), não velocidade da conexão</text>
+<rect class="b" x="260" y="200" width="220" height="70" fill="#fff"/><text class="t" x="370" y="225">Cache da fila (Redis)</text><text class="s" x="370" y="243">token + posição por usuário</text><text class="s" x="370" y="257">polling leve / WebSocket</text>
+<rect class="b" x="260" y="295" width="220" height="70" fill="#fff"/><text class="t" x="370" y="320">Controlador de Admissão</text><text class="s" x="370" y="338">libera lotes em ordem, conforme</text><text class="s" x="370" y="352">estoque e capacidade do checkout</text>
+
+<!-- purchase -->
+<rect class="b" x="540" y="100" width="170" height="75" fill="#fff"/><text class="t" x="625" y="125">Serviço de Compra</text><text class="s" x="625" y="143">stateless, valida token</text><text class="s" x="625" y="158">de admissão assinado</text>
+<rect class="b" x="740" y="100" width="160" height="75" fill="#fff"/><text class="t" x="820" y="125">Serviço de Reserva</text><text class="s" x="820" y="143">segura ingresso por N min</text><text class="s" x="820" y="158">(TTL), expira e devolve</text>
+<rect class="b" x="540" y="215" width="170" height="70" fill="#fff"/><text class="t" x="625" y="240">Serviço de Pagamento</text><text class="s" x="625" y="258">gateway externo</text><text class="s" x="625" y="272">chave de idempotência</text>
+<rect class="b" x="740" y="215" width="160" height="70" fill="#fff"/><text class="t" x="820" y="240">Fila de Pedidos</text><text class="s" x="820" y="258">Kafka / SQS</text><text class="s" x="820" y="272">absorve picos, assíncrono</text>
+<rect class="b" x="540" y="305" width="360" height="60" fill="#fff"/><text class="t" x="720" y="330">Workers de Pedido (autoscaling)</text><text class="s" x="720" y="348">confirmam a venda de forma idempotente</text>
+
+<!-- post sale -->
+<rect class="b" x="960" y="100" width="200" height="75" fill="#fff"/><text class="t" x="1060" y="125">Notificações</text><text class="s" x="1060" y="143">e-mail / push com</text><text class="s" x="1060" y="158">ingresso (QR code)</text>
+<rect class="b" x="960" y="215" width="200" height="70" fill="#fff"/><text class="t" x="1060" y="240">Emissão do Ingresso</text><text class="s" x="1060" y="258">gera QR code único</text><text class="s" x="1060" y="272">somente após pagamento</text>
+<rect class="b" x="960" y="305" width="200" height="60" fill="#fff"/><text class="t" x="1060" y="330">Monitoramento</text><text class="s" x="1060" y="348">métricas, logs, alertas</text>
+
+<!-- data -->
+<rect class="b" x="545" y="465" width="250" height="110" fill="#fff"/><text class="t" x="670" y="492">Estoque no Redis (rápido)</text><text class="s" x="670" y="512">DECR atômico / script Lua:</text><text class="s" x="670" y="528">só reserva se estoque &gt; 0</text><text class="n" x="670" y="556">nunca vende acima do limite</text>
+<rect class="b" x="840" y="465" width="310" height="110" fill="#fff"/><text class="t" x="995" y="492">Banco relacional (PostgreSQL)</text><text class="s" x="995" y="512">pedidos e ingressos, fonte da verdade</text><text class="s" x="995" y="528">UPDATE condicional + constraint</text><text class="s" x="995" y="544">de unicidade; réplicas p/ leitura</text><text class="n" x="995" y="564">garantia final contra overselling</text>
+<rect class="b" x="545" y="610" width="605" height="100" fill="#fff"/><text class="t" x="847" y="637">Regras de consistência</text>
+<text class="s" x="847" y="660">1) reserva atômica no Redis  →  2) pagamento  →  3) confirmação transacional no banco</text>
+<text class="s" x="847" y="680">Pagamento falhou ou reserva expirou  →  ingresso volta ao estoque para a fila</text>
+<text class="s" x="847" y="698">Sem estoque  →  usuário recebe "esgotado" e a fila é encerrada</text>
+
+<!-- arrows -->
+<path class="l" d="M120 160 L120 195"/>
+<path class="l" d="M120 265 L120 295"/>
+<path class="l" d="M200 330 L260 140"/>
+<path class="l" d="M370 175 L370 200"/>
+<path class="l" d="M370 270 L370 295"/>
+<path class="l" d="M480 330 L540 150"/>
+<path class="l" d="M710 137 L740 137"/>
+<path class="l" d="M625 175 L625 215"/>
+<path class="l" d="M710 250 L740 250"/>
+<path class="l" d="M820 285 L820 305"/>
+<path class="l" d="M820 175 L820 215" stroke-dasharray="4"/>
+<path class="l" d="M700 365 L670 465"/>
+<path class="l" d="M800 365 L995 465"/>
+<path class="l" d="M900 335 L960 250"/>
+<path class="l" d="M1060 215 L1060 175"/>
+<path class="l" d="M795 520 L840 520"/>
+<path class="l" d="M900 337 L960 335" stroke-dasharray="4"/>
+
+<text class="n" x="20" y="410">Fluxo: usuário → borda → fila virtual → reserva → pagamento</text>
+<text class="n" x="20" y="426">→ fila de pedidos → banco → ingresso por e-mail.</text>
+<text class="n" x="20" y="452">Justiça: a ordem é decidida na entrada da fila e a página de</text>
+<text class="n" x="20" y="468">espera é leve; internet lenta não perde a vez.</text>
+<text class="n" x="20" y="494">Quem é admitido tem tempo garantido (reserva com TTL)</text>
+<text class="n" x="20" y="510">para pagar, sem ser ultrapassado.</text>
+</svg>
